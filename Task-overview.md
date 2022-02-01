@@ -1,3 +1,36 @@
+# General commands
+
+Always needed:
+version -> so current workflow gets allocated accordingly
+local-scheduler -> to keep track of tasks running at the moment, other option would be a global scheduler
+
+```shell
+--version (some name) --local-scheduler
+```
+
+Show if task is done (0: only this one | 1: this one and the preceding one)
+
+```shell
+--print-status 1
+```
+
+Remove output (0: only of this task | a: all output) 
+```shell
+--remove-output 0,a
+```
+
+If you have a law.LocalWorkflow | HTConorworkflow and want to use a dedicated one
+```
+--workflow (local|htcondor)
+```
+
+Helpful to kill local jobs still running somewhere
+```shell
+--cleanup-jobs
+```
+
+# Task commands
+
 If you want to add datasets, add the corresponding processes, then map them.
 
 Writes the config/datasets.py, taken from previously skimmed files
@@ -52,9 +85,3 @@ Keywords include options for layers, nodes, dropout, epochs and more (look in ba
 law run 0b.DNNTrainer --version test1 --local-scheduler --workflow local --dropout 0.2 --n-nodes 128 --n-layers 3 --epochs 100 
 ```
 
-
-
-helpful to kill local jobs still running somewhere
-```shell
---cleanup-jobs
-```
