@@ -1,1 +1,1 @@
-Welcome to the SusyLeptonAnalysis wiki!
+Welcome to the Susy1LeptonAnalysis wiki!
