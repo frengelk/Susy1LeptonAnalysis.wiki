@@ -5,6 +5,7 @@ coffea plotting: https://coffeateam.github.io/coffea/api/coffea.hist.plot1d.html
 coffea hists: https://coffeateam.github.io/coffea/api/coffea.hist.Hist.html
 
 law: https://github.com/riga/law
+Path inside the cms computing environment: /afs/cern.ch/user/m/mrieger/public/law_sw/law
 
 order: https://github.com/riga/order
 
