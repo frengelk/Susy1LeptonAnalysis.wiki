@@ -12,7 +12,7 @@ For installing all necessary python packages: `source setup_conda.sh`
 
 For setting up law: `source analysis/setup.sh`
 
-# FIXME: Which variables to setin your personal .profile
+*FIXME: Which variables to setin your personal .profile*
 
 If you add a new task, include it into `law.cfg`, then execute `law index (--verbose)` again
 
