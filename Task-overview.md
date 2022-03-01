@@ -30,6 +30,9 @@ Helpful to kill local jobs still running somewhere
 ```
 
 # Task commands
+Important note for the start:
+These are all example commands. The version string should always be the one matching your current development. Also, the (ob|mj). parameter for defining the task-namespace has to be set according to the analysis. Current default is mj
+
 
 If you want to add datasets, add the corresponding processes, then map them.
 
@@ -81,7 +84,40 @@ law run 0b.ArrayNormalisation --version testDNN --local-scheduler
 
 Use the numpy arrays to train a deep neural network, currently fully connected feed forward
 Keywords include options for layers, nodes, dropout, epochs and more (look in basetasks.DNNTask)
+IMPORTANT: set arguments to the same as in training, so the correct model can be loaded -> for all tasks inherting from DNNTask (check store_parts of training task)
+*Keras version currently under law_introduction, depracated*
 ```shell
 law run 0b.DNNTrainer --version test1 --local-scheduler --workflow local --dropout 0.2 --n-nodes 128 --n-layers 3 --epochs 100 
 ```
 
+DNN Training with PyTorch:
+```shell
+law run mj.PytorchMulticlass --version testDNN --local-scheduler --batch-size 9000 --epochs 20 --dropout 0.25 --learning-rate 0.001 (--workflow local|HTCondor)
+```
+
+Plotting the different DNN distributions. 
+DNN Distribution process-wise and a 2D-hist of each input variable vs. DNN score
+```shell
+law run mj.DNNDistributionPlotting --version testDNN --local-scheduler --batch-size 9000 --dropout 0.25 --learning-rate 0.001
+```
+
+For plotting the history of the training, e.g. accuracy and loss over all epochs comparing train/val performance
+```shell
+law run mj.DNNHistoryPlotting --version testDNN --local-scheduler --batch-size 9000 --epochs 15 --dropout 0.25 --learning-rate 0.001
+```
+
+Printing the ROC curve for signal vs Background, and the confusion matrix for the classification task, normed for each row 
+```shell
+law run mj.DNNEvaluationPlotting --version testDNN --local-scheduler --batch-size 1200 --epochs 3 --dropout 0.25 --workflow local
+```
+
+# Captum tasks
+Plotting integrated gradients for trained model
+For more explanation, see captum documentation link or check old (23.02.2022) SUSY 1lep ML presentation
+```shell
+law run mj.PlotFeatureImportance --version testDNN --local-scheduler --batch-size 3000 --epochs 3 --dropout 0.5
+```
+
+```shell
+law run mj.PlotNeuronConductance --version testDNN --local-scheduler --batch-size 1200 --epochs 1000 --dropout 0.5
+```
