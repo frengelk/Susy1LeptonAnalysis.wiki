@@ -9,4 +9,8 @@ Path inside the cms computing environment: /afs/cern.ch/user/m/mrieger/public/la
 
 order: https://github.com/riga/order
 
+Pytorch|Pytorch Lightning: https://pytorch.org/docs/stable/index.html | https://pytorch-lightning.readthedocs.io/en/latest/
+
+Captum: https://captum.ai/docs/extension/integrated_gradients
+
 Previous work (and some recycled code snippets): https://git.rwth-aachen.de/3pia/cms_analyses/common/-/tree/mva_prep
