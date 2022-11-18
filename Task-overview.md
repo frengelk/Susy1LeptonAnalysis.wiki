@@ -29,6 +29,10 @@ Helpful to kill local jobs still running somewhere
 --cleanup-jobs
 ```
 
+
+By default, this example uses a local scheduler, which - by definition - offers no visualization tools in the browser. If you want to see how the task tree is built and subsequently run, run luigid in a second terminal. This will start a central scheduler at localhost:8082 (the default address). To inform tasks (or rather workers) about the scheduler, either add --local-scheduler False to the law run command, or set the local-scheduler value in the [luigi_core] config section in the law.cfg file to False.
+
+
 # Task commands
 Important note for the start:
 These are all example commands. The version string should always be the one matching your current development. Also, the (ob|mj). parameter for defining the task-namespace has to be set according to the analysis. Current default is mj
