@@ -1,7 +1,7 @@
 # Susy1LeptonSkimmer
 ## Some basics about how the code works
 The Susy1LeptonSkimmer takes nanoAOD samples and processes them by:
-* Applying a baseline selection and creates a cutflow
+* Applying a baseline selection and creating a cutflow
 * Storing the output in an electron, muon and inclusive lepton channel
 * Applying JEC and JER
 * Calculating the SF for MC (both FullSim and FastSim)
