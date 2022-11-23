@@ -1,2 +1,51 @@
-tbd
-https://github.com/lucaswiens/Susy1LeptonSkimmer
+# Susy1LeptonSkimmer
+## Some basics about how the code works
+The Susy1LeptonSkimmer takes nanoAOD samples and processes them by:
+* Applying a baseline selection and creates a cutflow
+* Storing the output in an electron, muon and inclusive lepton channel
+* Applying JEC and JER
+* Calculating the SF for MC (both FullSim and FastSim)
+
+The code is organized as follows.
+The event loop is written in [bin/main.cc](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/bin/main.cc). It takes arguments from the command line and initializes all relevant classes. Generally speaking, the event loop executes the ```Produce``` function of each producer and applies the object selection and relevant corrections.
+The event information is read by the [interface/DataReader.h](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/interface/DataReader.h) class. Its members are of type ```TLeaf``` that correspond to the branches in the input root file.
+For example, ```TLeaf *muonPtLeaf``` gets the information from the ```"Muon_pt"``` branch. There are three steps to get the values of the i-th muon which are executed by the functions ```SetEntry```, ```ReadMuonEntry``` and ```GetMuonValies```.
+```SetEntry``` sets the entry to the current eventnumber. The ```ReadMuonEntry``` tells the leafs the current entry and ```GetMuonValues``` will the the values of the i-th muon and store them (e.g. the $p_T$ of the muon is stored in the ```muonPt``` member.
+The Producers will check the object selection cuts and store the objects that pass them in the [interface/Susy1LeptonProduct.h](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/interface/Susy1LeptonProduct.h) class. This is just a class that holds information for the output file and is passed to each producer. So if you need the muon information in the ```JetProducer```, then you get it from the Susy1LeptonProduct class.
+
+The skimmer is written in a very versatile way as it read the object definition and baseline selection (and paths to other files that are required, such as the json files with the scale factors) from two configuration files in the json format.
+The first [data/config/config.json](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/data/config/config.json) defines the baseline selection and names that can be stored in the output. Additionally, it defines the object selection. If you want to define a new object, then you will need to that the [```AddCut```](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/src/CutFlow.cc#L23-L58) function of the [interface/CutFlow.h](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/interface/CutFlow.h) class knows about the object to apply the appropriate cuts (add a check that ```part``` is the same as the name of your new object and copy the lambda function of the other cuts, while also changing the label and variable on which the cut is applied.
+The other config file is the [data/config/scaleFactor.json](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/data/config/scaleFactor.json) which basically stores the file locations of json and root files that are used during the production. Namely, these files are used for the JEC, JER,  Rochester corrections and scale factor calculations.
+
+## How to use the Skimmer
+The checkout works by simply using the checkout script.
+```
+curl -LO https://raw.githubusercontent.com/lucaswiens/Susy1LeptonSkimmer/master/scripts/checkout
+source checkout
+```
+
+The sample lists can be prepared by using the [createSampleList](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/scripts/createSampleList) script.
+```
+#The argument is the name of the era, i.e. 2016preVFP, 2016postVFP, 2017 and 2018
+createSampleList 2017
+```
+This will create text files in your current directory with lists of the dataset names from DAS.
+
+You will also need the cross sections which you can get via the ```python/xsec.py``` script. However this is not fully automated. You will need to look for the samples on https://cms-gen-dev.cern.ch/xsdb/ and download the json files by hand.
+This might be updated in the future.
+
+## Job submission via HTC
+Job submission is very easy and automated by [python/createBatch.py](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/python/createBatch.py):
+```
+python3 python/createBatch.py -i data/samples/MC.txt
+```
+For processing observed data you would obviously switch the input file to ```data/samples/Data.txt```.
+The programm will not automatically submit the jobs for you. But it will tell you how to submit them.
+
+There is two more scripts revelant to job submission.
+The first one is [resubmitHTC](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/scripts/resubmitHTC) and it look at your output to see which jobs failed. It gets the relevant arguments for those jobs, recreates a new argument file and resubmits your jobs automatically. This is a fairly old script. It should generally still work but might some tweaks.
+The second one is [mergeit](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/scripts/mergeit) which checks all files in the current directory (TODO should only check root files), creates a subdirectory and merges the files to merges them using ```hadd``` to make all output files roughly the same size. It does not automatically delete your unmerged files. This is also an old script but it should work generally speaking.
+
+## TODO
+* FastSim is almost working but still missing the cross section per event and storing the GenModel parameters in an appropriate way.
+* The way the cross section is currently read in could probably be optimized (not needed but nice to have)
