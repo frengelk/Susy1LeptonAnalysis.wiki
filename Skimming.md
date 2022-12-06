@@ -1,6 +1,6 @@
 # Susy1LeptonSkimmer
 
-found at: https://github.com/lucaswiens/Susy1LeptonSkimmer
+https://github.com/lucaswiens/Susy1LeptonSkimmer
 
 ## Some basics about how the code works
 The Susy1LeptonSkimmer takes nanoAOD samples and processes them by:
