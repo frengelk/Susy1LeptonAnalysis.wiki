@@ -12,3 +12,5 @@ source /etc/profile
 module use -a /afs/desy.de/group/cms/modulefiles/
 module load cmssw
 ```
+
+You only need to use singularity for compiling with ```scram b``` or setting up a cmssw environment with a command like ```cmsenv ...```. Execution of commands should work on SL7 und job submission has do be done outside of singularity.
