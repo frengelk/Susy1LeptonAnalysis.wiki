@@ -13,6 +13,7 @@ source /cvmfs/grid.desy.de/etc/profile.d/grid-ui-env.sh
 source /cvmfs/cms.cern.ch/cmsset_default.sh
 module use -a /afs/desy.de/group/cms/modulefiles/
 module load cmssw
+export X509_USER_PROXY=$HOME/.globus/x509up
 ```
 This makes cmssw available. 
 If you want to run e.g. MC production in sl6 - you need build & use the cmssw in singularity 
