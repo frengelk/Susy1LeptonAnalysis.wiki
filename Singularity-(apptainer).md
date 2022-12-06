@@ -15,5 +15,4 @@ module use -a /afs/desy.de/group/cms/modulefiles/
 module load cmssw
 ```
 This makes cmssw available. 
-If you want to run e.g. MC production in sl6 - you need build the cmssw (corresponds to `cmsrel/scram p CMSSW CMSSW_9_4_12`) and if you add your own stuff (as for example cmsrun fragments also the run the `scram b`) in singularity
-Also the cmsrun commands need to be ran in the singularity container, otherwise you get a segmentation fault without any traceback 
+If you want to run e.g. MC production in sl6 - you need build & use the cmssw in singularity 
