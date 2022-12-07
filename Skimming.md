@@ -48,7 +48,3 @@ The programm will not automatically submit the jobs for you. But it will tell yo
 There is two more scripts revelant to job submission.
 The first one is [resubmitHTC](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/scripts/resubmitHTC) and it look at your output to see which jobs failed. It gets the relevant arguments for those jobs, recreates a new argument file and resubmits your jobs automatically. This is a fairly old script. It should generally still work but might some tweaks.
 The second one is [mergeit](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/scripts/mergeit) which checks all files in the current directory (TODO should only check root files), creates a subdirectory and merges the files to merges them using ```hadd``` to make all output files roughly the same size. It does not automatically delete your unmerged files. This is also an old script but it should work generally speaking.
-
-## TODO
-* FastSim is almost working but still missing the cross section per event and storing the GenModel parameters in an appropriate way.
-* The way the cross section is currently read in could probably be optimized (not needed but nice to have)
