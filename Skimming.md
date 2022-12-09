@@ -37,7 +37,7 @@ This will create text files in your current directory with lists of the dataset 
 You will also need the cross sections which you can get via the ```python/xsec.py``` script. However this is not fully automated. You will need to look for the samples on https://cms-gen-dev.cern.ch/xsdb/ and download the json files by hand.
 This might be updated in the future.
 
-### Running the skimmer
+### Running the Skimmer
 If you want to call the skimmer yourself on one file for testing, you will use the following command.
 ```
 NanoSkim inputFile.root outputFile.root year runPeriod xSection numberOfEvents
