@@ -44,7 +44,7 @@ NanoSkim inputFile.root outputFile.root year runPeriod xSection numberOfEvents
 ```
 The arguments have to be either of these:
 
-1. year : 2016PostVFP, 2016PreVFP, 2017 or 2018.
+1. year : 2016PreVFP, 2016PostVFP, 2017 or 2018.
 2. runPeriod is a single character to tell the program whether the input file is observed data, simulated Monte Carlo simulation (MC) or fastsim
  * Data : A-H
  * MC : M
