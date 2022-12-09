@@ -37,6 +37,20 @@ This will create text files in your current directory with lists of the dataset 
 You will also need the cross sections which you can get via the ```python/xsec.py``` script. However this is not fully automated. You will need to look for the samples on https://cms-gen-dev.cern.ch/xsdb/ and download the json files by hand.
 This might be updated in the future.
 
+If you want to call the skimmer yourself on one file for testing, you will use the following command.
+```
+NanoSkim inputFile.root outputFile.root year runPeriod xSection numberOfEvents
+```
+The arguments have to be either of these:
+
+1. year : 2016PostVFP, 2016PreVFP, 2017 or 2018.
+2. runPeriod is a single character to tell the program whether the input file is observed data, simulated Monte Carlo simulation (MC) or fastsim
+ * Data : A-H
+ * MC : M
+ * FastSim : S
+4. xSection is a floating point number corresponding to the cross section of your MC or 1 for data
+5. numberOfEvents is an optional argument in case you don't want to run over the whole file for faster testing
+
 ## Job submission via HTC
 Job submission is very easy and automated by [python/createBatch.py](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/python/createBatch.py):
 ```
