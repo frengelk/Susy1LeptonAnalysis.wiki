@@ -63,3 +63,27 @@ The programm will not automatically submit the jobs for you. But it will tell yo
 There is two more scripts revelant to job submission.
 The first one is [resubmitHTC](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/scripts/resubmitHTC) and it look at your output to see which jobs failed. It gets the relevant arguments for those jobs, recreates a new argument file and resubmits your jobs automatically. This is a fairly old script. It should generally still work but might some tweaks.
 The second one is [mergeit](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/scripts/mergeit) which checks all files in the current directory (TODO should only check root files), creates a subdirectory and merges the files to merges them using ```hadd``` to make all output files roughly the same size. It does not automatically delete your unmerged files. This is also an old script but it should work generally speaking.
+
+## How to maintain the Skimmer
+
+In order to maintain the skimmer on needs to reference the relevant twikis:
+The best starting point would be
+<br>
+Ultra Legacy Instructions: https://twiki.cern.ch/twiki/bin/view/CMS/PdmVRun2LegacyAnalysis
+<br>
+Susy Specific Instructions: https://twiki.cern.ch/twiki/bin/view/CMS/SUSRecommendations18#SUSY_recommendations_for_analyse
+<br>
+Summary Table for SUSY analsys:
+https://twiki.cern.ch/twiki/bin/view/CMS/SUSRecommendationsRun2Legacy
+
+They contain most of the links to the required configuration of JEC, SF and everything else one needs for a SUSY analysis.
+The UL instruction are most up to date while the SUSY specific instructions are still the same.
+
+For UL, the 2016 era was split into preVFP and postVFP which used a different track reconstruction.
+But it would be too easy if there was one name for one thing, thus everyone refers to it by a different name to keep you on your toes.
+* pre-VFP aka HIPM aka APV 
+* postVFP, no-HIPM, no-APV which is just default track construction
+
+More Detais:
+<br>
+https://twiki.cern.ch/twiki/bin/view/CMS/PdmVDatasetsUL2016
