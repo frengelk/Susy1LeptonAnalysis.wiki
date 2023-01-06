@@ -4,7 +4,7 @@ First steps should include:
 
 Setting up a directory on your nfs
 
-Getting the code, e.g. `git pull https://github.com/frengelk/Susy1LeptonAnalysis.git` (Check your credentials!)
+Getting the code, e.g. ` git clone git@github.com:frengelk/Susy1LeptonAnalysis.git` (Check your credentials!)
 
 (From now on, stay in the *Susy1LeptonAnalysis* directory)
 
