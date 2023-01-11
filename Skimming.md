@@ -38,7 +38,11 @@ You will also need the cross sections which you can get via the ```python/xsec.p
 This might be updated in the future.
 
 ### Running the Skimmer
-If you want to call the skimmer yourself on one file for testing, you will use the following command.
+You will need a valid voms proxy in order to read the files from dcache.
+```
+voms-proxy-init --voms cms --valid 168:00
+```
+If you want to call the skimmer manually by yourself on one file for testing, you will use the following command.
 ```
 NanoSkim inputFile.root outputFile.root year runPeriod xSection numberOfEvents
 ```
@@ -53,6 +57,7 @@ The arguments have to be either of these:
 5. numberOfEvents is an optional argument in case you don't want to run over the whole file for faster testing
 
 ### Job submission via HTC
+Again, you will need an active voms proxy for this to work.
 Job submission is very easy and automated by [python/createBatch.py](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/python/createBatch.py):
 ```
 python3 python/createBatch.py -i data/samples/MC.txt
