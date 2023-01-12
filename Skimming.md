@@ -45,7 +45,10 @@ For this, adding the following to your ```~/.bashrc``` can be useful.
 export X509_USER_PROXY=/nfs/dust/cms/user/wiens/x509up
 alias myvomsproxyinit='voms-proxy-init --voms cms --valid 168:00'
 ```
-If you encounter problems with reading files from dcache, it might be solved by using ```voms-proxy-init -voms cms -rfc```.
+If you encounter problems with reading files from dcache, it might be solved by using:
+```
+voms-proxy-init -voms cms -rfc
+```
 
 ### Running the Skimmer
 You will need a valid voms proxy in order to read the files from dcache.
