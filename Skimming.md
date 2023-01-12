@@ -37,6 +37,15 @@ This will create text files in your current directory with lists of the dataset 
 You will also need the cross sections which you can get via the ```python/xsec.py``` script. However this is not fully automated. You will need to look for the samples on https://cms-gen-dev.cern.ch/xsdb/ and download the json files by hand.
 This might be updated in the future.
 
+### Voms Proxy
+In order to access files from the dcache, you will need a valid voms proxy.
+For this, adding the following to your ```~/.bashrc``` can be useful.
+
+```
+export X509_USER_PROXY=/nfs/dust/cms/user/wiens/x509up
+alias myvomsproxyinit='voms-proxy-init --voms cms --valid 168:00'
+```
+
 ### Running the Skimmer
 You will need a valid voms proxy in order to read the files from dcache.
 ```
