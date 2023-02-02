@@ -111,7 +111,9 @@ Detailed Talk: https://indico.cern.ch/event/856064/
 ## How to include new variables and store them
 This will be explained on the example of adding the ```caloMet``` quantity:
 First, you need to define a private ```TLeaf*``` pointer analogously to the other TLeafs in [DataReader.h](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/ca70d33265e5bbdd8dabde3709017727dabb5021/interface/DataReader.h#L49):
-```TLeaf *caloMetPtLeaf```
+```
+TLeaf *caloMetPtLeaf
+```
 
 Then you will need to define a public member (an attribute of the class) as ```float```, ```bool``` or ```int``` inside the [DataReader.h](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/ca70d33265e5bbdd8dabde3709017727dabb5021/interface/DataReader.h#L127) to store the value:
 ```
