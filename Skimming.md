@@ -149,5 +149,7 @@ If there is none, one has to declare the two new ReadXEntry and GetXValues funct
 Now these functions can be called inside the Producers by calling ```dataReader.ReadXEntry();``` before the object loop starts and then ```dataReader.GetXValues(iX);``` inside the object loop, where iX is the object index.
 The values can then be accessed by calling the public member you created, e.g. ```dataReader.caloMetPt```. Note that the ```DataReader``` only stores the most recently read values, so ```dataReader.jetPt``` corresponds to the ```jetPt``` of the current jet inside your jet loop.
 
+For example, look at this commit: https://github.com/lucaswiens/Susy1LeptonSkimmer/commit/097b68c51b022f4d420ebc4ea8ab246f050f6b44
+
 TODO:
 * Write about how to store variables using the Susy1LeptonProduct
