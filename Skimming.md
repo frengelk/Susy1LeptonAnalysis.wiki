@@ -1,4 +1,4 @@
-# Susy1LeptonSkimmer
+### # Susy1LeptonSkimmer
 
 https://github.com/lucaswiens/Susy1LeptonSkimmer
 
@@ -114,12 +114,16 @@ First, you need to define a private ```TLeaf*``` pointer analogously to the othe
 ```TLeaf *caloMetPtLeaf```
 
 Then you will need to define a public member (an attribute of the class) as ```float```, ```bool``` or ```int``` inside the [DataReader.h](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/ca70d33265e5bbdd8dabde3709017727dabb5021/interface/DataReader.h#L127) to store the value:
-```float caloMetPt;```
+```
+float caloMetPt;
+```
 
 The naming convention is to use the same name for the ```TLeaf``` pointer and the pubilc ```float``` (or which type is relevant to you), except that the ```TLeaf``` has Leaf as a suffix in its name.
 
 Now you will need to assign the TLeaf the branch from the input file, so it knows which values to read in [DataReader.cc](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/ca70d33265e5bbdd8dabde3709017727dabb5021/src/DataReader.cc#106)
-```caloMetPtLeaf  = inputTree->GetLeaf("MET_pt");
+```
+caloMetPtLeaf  = inputTree->GetLeaf("MET_pt");
+```
 https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/src/DataReader.cc#L105
 
 Now we need to define a function that will tell the leaf the current event.
@@ -130,8 +134,8 @@ Now it depends on the kind of branch you are reading.
 In root there are branches that store 1 value per event, such as the number of jets or the caloMetPt.
 These values will be read out right after the entry is assigned.
 ```
-	caloMetPhiLeaf->GetBranch()->GetEntry(entry);
-	caloMetPhi = caloMetPhiLeaf->GetValue();
+caloMetPhiLeaf->GetBranch()->GetEntry(entry);
+caloMetPhi = caloMetPhiLeaf->GetValue();
 ```
 
 For other values such as the ```jetPt```, there are multiple jets per event and its values are stored in an array.
