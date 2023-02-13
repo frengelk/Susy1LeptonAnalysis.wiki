@@ -37,7 +37,10 @@ This will create text files in your current directory with lists of the dataset 
 You will also need the cross sections which you can get via the ```python/xsec.py``` script. However this is not fully automated. You will need to look for the samples on https://cms-gen-dev.cern.ch/xsdb/ and download the json files by hand.
 This might be updated in the future.
 
-### Voms Proxy
+
+
+### Running the Skimmer
+#### Voms Proxy
 In order to access files from the `dcache`, you will need a valid voms proxy. Note that the script EXPECTS the grid certificate to lie in the `DUST` user directory and be called x509up: `/nfs/dust/cms/user/$USER/x509up`
 
 For this, adding the following to your ```~/.bashrc``` can be useful. 
@@ -48,12 +51,6 @@ alias myvomsproxyinit='voms-proxy-init --voms cms --valid 168:00'
 If you encounter problems with reading files from dcache, it might be solved by using:
 ```
 voms-proxy-init -voms cms -rfc
-```
-
-### Running the Skimmer
-You will need a valid voms proxy in order to read the files from dcache.
-```
-voms-proxy-init --voms cms --valid 168:00
 ```
 If you want to call the skimmer manually by yourself on one file for testing, you will use the following command.
 ```
