@@ -69,12 +69,13 @@ The arguments have to be either of these:
 
 ### Job submission via HTC
 Again, you will need an active voms proxy for this to work.
-Job submission is very easy and automated by [python/createBatch.py](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/python/createBatch.py):
+Job submission is very easy and automated by [python/createBatch.py](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/python/createBatch.py) :
 ```
 python3 python/createBatch.py -i data/samples/MC.txt
 ```
-For processing observed data you would obviously switch the input file to ```data/samples/Data.txt```.
-The programm will not automatically submit the jobs for you. But it will tell you how to submit them.
+ - this creates the file `condor.submit` which can be submitted to HTCondor via `condor_submit condor.submit`. under the hood the submit files uses `produceSkim` with the selected samples. *The program will not automatically submit the jobs for you. But it will tell you how to submit them*.
+For processing observed data you would switch the input file to ```data/samples/Data.txt```.
+
 
 There is two more scripts revelant to job submission.
 The first one is [resubmitHTC](https://github.com/lucaswiens/Susy1LeptonSkimmer/blob/master/scripts/resubmitHTC) and it look at your output to see which jobs failed. It gets the relevant arguments for those jobs, recreates a new argument file and resubmits your jobs automatically. This is a fairly old script. It should generally still work but might some tweaks.
