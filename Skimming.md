@@ -52,6 +52,7 @@ If you encounter problems with reading files from dcache, it might be solved by 
 ```
 voms-proxy-init -voms cms -rfc
 ```
+#### Running manually
 If you want to call the skimmer manually by yourself on one file for testing, you will use the following command.
 ```
 NanoSkim inputFile.root outputFile.root year runPeriod xSection numberOfEvents
