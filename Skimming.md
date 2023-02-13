@@ -38,11 +38,11 @@ You will also need the cross sections which you can get via the ```python/xsec.p
 This might be updated in the future.
 
 ### Voms Proxy
-In order to access files from the dcache, you will need a valid voms proxy.
-For this, adding the following to your ```~/.bashrc``` can be useful.
+In order to access files from the `dcache`, you will need a valid voms proxy. Note that the script EXPECTS the grid certificate to lie in the `DUST` user directory and be called x509up: `/nfs/dust/cms/user/$USER/x509up`
 
+For this, adding the following to your ```~/.bashrc``` can be useful. 
 ```
-export X509_USER_PROXY=/nfs/dust/cms/user/wiens/x509up
+export X509_USER_PROXY=/nfs/dust/cms/user/$USER/x509up
 alias myvomsproxyinit='voms-proxy-init --voms cms --valid 168:00'
 ```
 If you encounter problems with reading files from dcache, it might be solved by using:
