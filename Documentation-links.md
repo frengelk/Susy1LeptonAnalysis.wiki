@@ -1,3 +1,5 @@
+Consistent Coding Style using Black: https://github.com/psf/black
+
 Jagged arrays: https://github.com/scikit-hep/awkward-0.x/blob/master/docs/classes.adoc#methods
 
 coffea plotting: https://coffeateam.github.io/coffea/api/coffea.hist.plot1d.html
