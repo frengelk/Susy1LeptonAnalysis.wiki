@@ -76,6 +76,16 @@ Save variables into arrays for later computation, can be investigated by ArrayPl
 law run mj.CoffeaProcessor --version dev1 --local-scheduler --processor ArrayExporter
 ```
 
+For cutflow stuff:
+```shell
+law run 0b.GroupCoffea --version test_iso --local-scheduler --year 2017 --datasets-to-process '["SingleMuon", "SingleElectron", "MET"]'
+```
+
+```shell
+law run 0b.CutflowPlotting --version test_iso --local-scheduler --year 2017 --datasets-to-process '["SingleMuon", "SingleElectron", "MET"]'
+```
+
+
 transfer coffea hists to hists in a root file
 ```shell
 law run 0b.GroupCoffeaProcesses --version test1 --local-scheduler
