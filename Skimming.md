@@ -55,7 +55,7 @@ voms-proxy-init -voms cms -rfc
 #### Running manually
 If you want to call the skimmer manually by yourself on one file for testing, you will use the following command.
 ```
-NanoSkim inputFile.root outputFile.root year runPeriod xSection numberOfEvents
+NanoSkim inputFile.root outputFile.root era runPeriod isFastsim xSection numberOfEvents
 ```
 The arguments have to be either of these:
 
