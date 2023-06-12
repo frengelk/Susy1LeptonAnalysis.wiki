@@ -76,7 +76,7 @@ Save variables into arrays for later computation, can be investigated by ArrayPl
 law run mj.CoffeaProcessor --version dev1 --local-scheduler --processor ArrayExporter
 ```
 
-For cutflow stuff:
+# For cutflow stuff:
 ```shell
 law run 0b.GroupCoffea --version test_iso --local-scheduler --year 2017 --datasets-to-process '["SingleMuon", "SingleElectron", "MET"]'
 ```
@@ -85,6 +85,21 @@ law run 0b.GroupCoffea --version test_iso --local-scheduler --year 2017 --datase
 law run 0b.CutflowPlotting --version test_iso --local-scheduler --year 2017 --datasets-to-process '["SingleMuon", "SingleElectron", "MET"]'
 ```
 
+```shell
+law run 0b.MergeArrays --version test_skim_$USER --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '["MET", "SingleElectron", "SingleMuon"]' --channel '["Muon", "Electron"]'  
+```
+
+We also have merged plotting:
+```shell
+law run 0b.ArrayPlotting --version test_skim_$USER --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '[""]' --channel '["Muon", "Electron"]' --merged
+```
+
+Compute how many events pass your cuts
+```shell
+law run 0b.ComputeEfficiencies --version test_mu_2017C --year 2017 --local-scheduler --channel Muon
+```
+
+# DNN Stuff
 
 transfer coffea hists to hists in a root file
 ```shell
@@ -95,6 +110,7 @@ Modify produced numpy arrays, e.g. for DNN
 ```shell
 law run 0b.ArrayNormalisation --version testDNN --local-scheduler
 ```
+
 
 Use the numpy arrays to train a deep neural network, currently fully connected feed forward
 Keywords include options for layers, nodes, dropout, epochs and more (look in basetasks.DNNTask)
