@@ -85,13 +85,14 @@ law run 0b.GroupCoffea --version test_iso --local-scheduler --year 2017 --datase
 law run 0b.CutflowPlotting --version test_iso --local-scheduler --year 2017 --datasets-to-process '["SingleMuon", "SingleElectron", "MET"]'
 ```
 
+Merge Arrays also needed if you want to plot merged Arrays in ArrayPlotting
 ```shell
-law run 0b.MergeArrays --version test_skim_$USER --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '["MET", "SingleElectron", "SingleMuon"]' --channel '["Muon", "Electron"]'  
+ law run 0b.MergeArrays --version test_MC_2017 --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '["WJetsToLNu_HT", "MET", "DY", "SingleMuon", "SingleElectron", "TTJets", "QCD"]' --channel '["Muon", "Electron"]' 
 ```
 
-We also have merged plotting:
+Keywords: merged and unblinded
 ```shell
-law run 0b.ArrayPlotting --version test_skim_$USER --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '[""]' --channel '["Muon", "Electron"]' --merged
+law run 0b.ArrayPlotting --version test_MC_2017 --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '["WJetsToLNu_HT", "MET", "DY", "SingleMuon", "SingleElectron", "TTJets", "QCD"]' --channel '["Muon", "Electron"]' --merged --unblinded
 ```
 
 Compute how many events pass your cuts
