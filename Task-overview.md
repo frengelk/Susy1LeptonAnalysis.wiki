@@ -87,7 +87,7 @@ law run 0b.CutflowPlotting --version test_iso --local-scheduler --year 2017 --da
 
 Merge Arrays also needed if you want to plot merged Arrays in ArrayPlotting
 ```shell
- law run 0b.MergeArrays --version test_MC_2017 --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '["WJetsToLNu_HT", "MET", "DY", "SingleMuon", "SingleElectron", "TTJets", "QCD"]' --channel '["Muon", "Electron"]' 
+ law run 0b.MergeArrays --version test_MC_2017 --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '["WJets", "MET", "DY", "SingleMuon", "SingleElectron", "TTJets", "QCD"]' --channel '["Muon", "Electron"]' 
 ```
 
 Keywords: merged and unblinded
