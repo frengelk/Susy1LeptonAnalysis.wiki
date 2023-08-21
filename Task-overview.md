@@ -35,8 +35,57 @@ By default, this example uses a local scheduler, which - by definition - offers 
 
 # Task commands
 Important note for the start:
-These are all example commands. The version string should always be the one matching your current development. Also, the (ob|mj). parameter for defining the task-namespace has to be set according to the analysis. Current default is mj
+These are all example commands. The version string should always be the one matching your current development. Also, the (ob|mj). parameter for defining the task-namespace has to be set according to the analysis. Current default is 0b, below are examples for the current workflow:
 
+Collecting input data from specified directory (should end in merged or root) and writes a fileset dictionary used for the CoffeaProcessing. This task also runs 0b.WriteDatasets as a dependency
+```shell
+law run 0b.WriteDatasetPathDict --version test_MC_2017 --local-scheduler --year 2017 --directory-path /nfs/dust/cms/user/frengelk/Code/cmssw/CMSSW_12_1_0/Batch/2023_07_24/2017/MC/merged
+```
+
+Then collecting the gen weights and cutflows from the input
+```shell
+law run 0b.CollectInputData --version test_MC_2017 --local-scheduler --year 2017
+```
+
+Example call for CoffeaProcessor, for testing call it with local and debug to just spawn one test job
+```shell
+law run 0b.CoffeaProcessor --version test_MC_2017 --local-scheduler --year 2017 --lepton-selection Muon --datasets-to-process '["TTbar"]' (--workflow local --debug)
+```
+
+Normally, we're doing the complete run directly including the merging of all subprocesses
+Giving all top-level datasets here together with all relevant channels (make sure these are orthogonal, will be used as tree names) spawns Coffea tasks for each included subprocess as parallel HTCondor jobs, collects the input afterwards and merges it per dataset
+```shell
+law run 0b.MergeArrays --version test_MC_2017 --local-scheduler --year 2017 --datasets-to-process '["TTbar", "WJets", "SingleTop", "QCD", "Rare", "DY", "MET", "SingleMuon", "SingleElectron"]' --channel '["Muon", "Electron"]'
+```
+
+Doing the plotting over all numpy arrays. Will produce for each variable defined a png/pdf in linear/log scale
+`--merged` requires MergeArrays as input, `--unblinded` produces a ratio plot and data points plotted (attention on CMS rules here), `--signal` plots signal as step as well
+```shell
+law run 0b.ArrayPlotting --version test_MC_2017 --local-scheduler --year 2017 --datasets-to-process '["TTbar", "WJets", "SingleTop", "QCD", "Rare", "DY", "MET", "SingleMuon", "SingleElectron"]' --channel '["Muon", "Electron"]' (--merged --unblinded --signal)
+```
+
+Preparing Inputs for ML tasks, requires Mergearrays 
+```shell
+law run 0b.ArrayNormalisation --version test_MC_2017 --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '["WJets", "SingleTop", "TTbar", "QCD", "Rare", "DY", "T5qqqqVV"]' --channel '["Muon", "Electron"]'
+```
+
+DNN Training with PyTorch, specifying specific parameters of training, each configuration gets a different save-path:
+```shell
+law run mj.PytorchMulticlass --version testDNN --local-scheduler --batch-size 9000 --epochs 20 --dropout 0.25 --learning-rate 0.001 (--workflow local|HTCondor)
+```
+
+For plotting the history of the training, e.g. accuracy and loss over all epochs comparing train/val performance
+```shell
+law run mj.DNNHistoryPlotting --version testDNN --local-scheduler --batch-size 9000 --epochs 15 --dropout 0.25 --learning-rate 0.001
+```
+
+Printing the ROC curve for signal vs Background, and the confusion matrix for the classification task, normed for each row 
+```shell
+law run mj.DNNEvaluationPlotting --version testDNN --local-scheduler --batch-size 1200 --epochs 3 --dropout 0.25 --workflow local
+```
+
+
+# Other tasks
 
 If you want to add datasets, add the corresponding processes, then map them.
 
