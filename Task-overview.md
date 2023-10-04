@@ -84,6 +84,19 @@ Printing the ROC curve for signal vs Background, and the confusion matrix for th
 law run mj.DNNEvaluationPlotting --version testDNN --local-scheduler --batch-size 1200 --epochs 3 --dropout 0.25 --workflow local
 ```
 
+There are also some tasks doing a k-fold cross validation training, currently splitting all data in half and training two DNNs independently. Still work in progress
+
+```shell
+law run 0b.CrossValidationPrep --version test_MC_2017 --local-scheduler --year 2017 --processor ArrayExporter --datasets-to-process '["WJets", "SingleTop", "TTbar", "Rare", "DY", "T5qqqqWW_2200_100","T5qqqqWW_1500_1000", "MET", "SingleMuon", "SingleElectron"]'
+```
+
+```shell
+law run 0b.PytorchCrossVal --version test_MC_2017 --year 2017 --local-scheduler --batch-size 1200 --epochs 2 --dropout 0.25 --learning-rate 0.001 --workflow local
+```
+
+```shell
+law run 0b.DNNEvaluationCrossValPlotting --version test_MC_2017 --year 2017 --local-scheduler --batch-size 1200 --dropout 0.25 --learning-rate 0.001
+```
 
 # Other tasks
 
