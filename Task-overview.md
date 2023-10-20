@@ -35,7 +35,7 @@ By default, this example uses a local scheduler, which - by definition - offers 
 
 # Current Task commands
 Important note for the start:
-These are all example commands. The version string should always be the one matching your current development. Also, the (ob|mj). parameter for defining the task-namespace has to be set according to the analysis. Current default is 0b, below are examples for the current workflow:
+These are all example commands. The version string should always be the one matching your current development. Also, the (ob|mj). parameter for defining the task-namespace has to be set according to the analysis. Check which branch has the latest push. Current default is 0b, below are examples for the current workflow:
 
 Collecting input data from specified directory (should end in merged or root) and writes a fileset dictionary used for the CoffeaProcessing. This task also runs 0b.WriteDatasets as a dependency
 ```shell
@@ -45,6 +45,11 @@ law run 0b.WriteDatasetPathDict --version test_MC_2017 --local-scheduler --year 
 Then collecting the gen weights and cutflows from the input
 ```shell
 law run 0b.CollectInputData --version test_MC_2017 --local-scheduler --year 2017
+```
+
+Calculating btagging scale factors for all events connected to the files specified in the pathdatadict
+```shell
+law run 0b.CalcBTagSF --version test_MC_2017 --local-scheduler --year 2017
 ```
 
 Example call for CoffeaProcessor, for testing call it with local and debug to just spawn one test job
