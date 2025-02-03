@@ -1,5 +1,3 @@
-# TODO 
-
 # task template
 ```shell
 class Template(DatasetTask, law.LocalWorkflow, HTCondorWorkflow): #define class Name and from which basetaks to inherit
